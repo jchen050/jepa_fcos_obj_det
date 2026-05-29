@@ -1,0 +1,14 @@
+# Per-class minimum confidence — written by model/thresh_tuning.py.
+# Re-running the tuner will overwrite this file.
+
+[score_thresh]
+pedestrian        = 0.1205
+people            = 0.1235
+bicycle           = 0.5905
+car               = 0.1245
+van               = 0.3658
+truck             = 0.1382
+tricycle          = 0.4948
+"awning-tricycle" = 0.3785
+bus               = 0.1070
+motor             = 0.1702

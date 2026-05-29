@@ -1,0 +1,43 @@
+# Project-wide configuration. Read by `config.py`.
+# All scripts in dataset/, model/, run/ should pull tunables from here
+# rather than defining their own module-level constants.
+
+[image]
+size       = 224     # input/crop image side in pixels
+patch_size = 16      # ViT patch token size in pixels
+# derived elsewhere: num_patches_per_side = size / patch_size = 14
+
+[masking.target]
+num_blocks = 4
+scale      = [0.15, 0.20]
+aspect     = [0.75, 1.50]
+
+[masking.context]
+scale  = [0.85, 1.00]
+aspect = [0.75, 1.50]
+
+[dataset.visdrone]
+classes = [
+  "ignored", "pedestrian", "people", "bicycle", "car",
+  "van", "truck", "tricycle", "awning-tricycle", "bus",
+  "motor", "others",
+]
+
+# I-JEPA pre-training invariants. Per-run knobs (lr, batch size, epochs,
+# num_workers, paths, etc.) live as CLI flags in `model/pretrain.py`; only
+# values that must stay consistent across scripts go here. In particular,
+# `vit_model_name` is the contract between pretrain.py (which writes
+# `backbone.pth`) and the FCOS fine-tune (which loads it back into a
+# matching `ViTModel`).
+[ijepa]
+vit_model_name  = "google/vit-base-patch16-224-in21k"
+momentum_base   = 0.996
+momentum_end    = 1.000
+predictor_dim   = 384
+predictor_depth = 6
+predictor_heads = 6
+
+[ijepafcos]
+context_output_layers = 768
+fcos_neck_layers      = 3
+num_classes           = 10
